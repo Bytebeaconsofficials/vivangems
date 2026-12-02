@@ -1,67 +1,113 @@
-import Image from 'next/image';
-import type { CSSProperties } from 'react';
-import { Hero } from '@/components/Hero';
-import { RingStage } from '@/components/RingStage';
-import { Split } from '@/components/Split';
-import { Lines, Breaks } from '@/components/Rich';
-import { Collections } from '@/components/Collections';
+import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { isUpload } from '@/components/ItemCard';
-import { getItems, getContent } from '@/lib/catalog';
-import type { Product } from '@/lib/products';
+import Image from 'next/image';
+import { Earth } from '@/components/Earth';
+import { Navaratna } from '@/components/Navaratna';
+import { Vault } from '@/components/Vault';
+import { HeroGems } from '@/components/HeroGems';
+import { Story } from '@/components/Story';
+import { NAVARATNA, SITE, whatsappLink } from '@/lib/gems';
 
-const ORBIT_FIRST = ['trinity', 'verdant-pendant', 'crescent-hoops', 'riviere', 'solace', 'baroque-drops', 'forge-cuff', 'verdant'];
-const v = (i: number) => ({ '--i': i }) as CSSProperties;
+// Only claims the site already makes elsewhere (see STEPS); no "untreated" or shipping promises without the client's word.
+const POINTS = [
+  { text: 'Natural stones only', icon: 'M6 4h12l3 5-9 11L3 9zM3 9h18M9 4 7.5 9 12 20l4.5-11L15 4' },
+  { text: 'Chosen by hand', icon: 'M12 3a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM8.5 13 7 21l5-2.5 5 2.5-1.5-8' },
+  { text: 'Lab reports for important stones', icon: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5' },
+];
+const Arrow = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>;
 
-export default async function Home() {
-  const [items, c] = await Promise.all([getItems(), getContent()]);
-  const rings = items.filter((i): i is Product => !!i.ring);
-  // eight pieces circle the manifesto photo: the chosen ones first, then whatever else is live (the admin may hide some)
-  const orbit = [...ORBIT_FIRST.map(s => items.find(i => i.slug === s)).filter(i => !!i), ...items.filter(i => !ORBIT_FIRST.includes(i.slug))].slice(0, 8);
+const RING = ['/raw/emerald.webp', '/raw/ruby.webp', '/raw/quartz.webp', '/raw/green-geode.webp', '/raw/tourmaline.webp', '/raw/green-crystals.webp', '/raw/emerald-2.webp', '/raw/quartz-cluster.webp'];
+
+export default function Home() {
+  const wa = whatsappLink('Namaste Vivan Gems, I would like to ask about a stone.');
+  const contact = [
+    SITE.phone && { label: 'Call', value: SITE.phone, href: `tel:${SITE.phone.replace(/[^\d+]/g, '')}` },
+    SITE.email && { label: 'Write', value: SITE.email, href: `mailto:${SITE.email}` },
+  ].filter(Boolean) as { label: string; value: string; href: string }[];
 
   return (
-    <main>
-      <Hero c={c} />
+    <>
+      <Header />
+      <main id="top">
+        {/* ---------- hero: centred copy, the stones themselves underneath ---------- */}
+        <section className="hero">
+          <div className="wrap hero-inner">
+            <p className="eyebrow rise">Vivan Gems{SITE.since && ` · Since ${SITE.since}`}</p>
+            <h1 className="h1">
+              <span className="hl" style={{ '--i': 0 } as React.CSSProperties}>Rare stones,</span>
+              <span className="hl" style={{ '--i': 1 } as React.CSSProperties}><em className="hl-it">straight from</em> the earth.</span>
+            </h1>
+            <p className="lede rise" style={{ '--i': 2 } as React.CSSProperties}>
+              Rough crystals and cut gems: rubies, emeralds, sapphires and the nine stones of the Navaratna. Each one natural, each one chosen by hand.
+            </p>
+            <div className="hero-cta rise" style={{ '--i': 3 } as React.CSSProperties}>
+              <a className="btn" href="#navaratna">Explore the Navaratna <Arrow /></a>
+              <a className="btn ghost" href={wa ?? '#visit'} {...(wa ? { target: '_blank', rel: 'noopener' } : {})}>{wa ? 'WhatsApp us' : 'Visit us'}</a>
+            </div>
+          </div>
+          <HeroGems />
+          <ul className="hero-points rise wrap" style={{ '--i': 6 } as React.CSSProperties}>
+            {POINTS.map(p => (
+              <li key={p.text}>
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" aria-hidden="true"><path d={p.icon} /></svg>
+                {p.text}
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <Collections items={items} c={c} />
+        {/* ---------- the nine names ---------- */}
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map(k => (
+              <span key={k}>
+                {NAVARATNA.map(r => <span key={r.slug} className="mq"><span className="deva">{r.deva}</span> {r.local}<b>◆</b></span>)}
+              </span>
+            ))}
+          </div>
+        </div>
 
-      {rings.length > 0 && <RingStage products={rings} label={c['stage.label']} />}
+        <Earth />
 
-      <section className="manifesto" id="manifesto" aria-label="What we believe">
-        <Split as="div" className="m-grid">
-          <p className="h l"><Lines text={c['m.1a']} from={0} /></p>
-          <p className="small c fade" style={v(1)}>{c['m.1n']}</p>
-          <p className="h r"><Lines text={c['m.1b']} from={1} /></p>
+        <Navaratna />
 
-          <p className="h wide"><Lines text={c['m.2']} from={2} /></p>
+        <Vault />
 
-          {/* own grid, so the wide orbit doesn't set the column width for the headline rows */}
-          <div className="m-row">
-            <p className="small l fade" style={v(3)}><Breaks text={c['m.3l']} /></p>
-            <div className="m-orbit">
-              {/* product photos circling the centre photo: pure CSS, paused on hover, still under reduced motion */}
-              <div className="orbit" aria-hidden="true">
-                {orbit.map((it, i) => (
-                  <span className="orb" key={it.slug} style={{ '--a': `${(i * 360) / orbit.length}deg`, '--i': i } as CSSProperties}>
-                    <span className="orb-in"><Image src={it.image} alt="" fill sizes="84px" unoptimized={isUpload(it.image)} /></span>
-                  </span>
-                ))}
-              </div>
-              <div className="m-img">
-                <Image src="/assets/manifesto.webp" alt="Two hands holding a sculptural gold ring" fill sizes="260px" />
-                <a className="pill cap" href="#shop">Explore</a>
+        {/* ---------- a quiet line over the velvet ---------- */}
+        <section className="quote" aria-label="Our belief">
+          <div className="wrap quote-inner">
+            <blockquote>
+              <p>“A stone is chosen by <em>eye</em>,<br />never by catalogue.”</p>
+              <footer>Vivan Gems</footer>
+            </blockquote>
+            {/* a slowly turning 3D ring of raw stones (CSS only); hovering pauses it */}
+            <div className="ring-stage" aria-hidden="true">
+              <div className="ring">
+                {RING.map((src, i) => <span key={src} className="ring-card" style={{ '--i': i } as React.CSSProperties}><Image src={src} alt="" fill sizes="180px" /></span>)}
               </div>
             </div>
-            <p className="small r fade" style={v(3)}><Breaks text={c['m.3r']} /></p>
           </div>
+        </section>
 
-          <p className="h l"><Lines text={c['m.4a']} from={4} /></p>
-          <p className="small c fade" style={v(5)}>{c['m.4n']}</p>
-          <p className="h r"><Lines text={c['m.4b']} from={5} /></p>
-        </Split>
-      </section>
+        <Story />
 
-      <Footer c={c} />
-    </main>
+        {/* ---------- visit ---------- */}
+        <section className="visit" id="visit" aria-labelledby="visit-h">
+          <div className="wrap visit-inner">
+            <div className="visit-frame">
+              <p className="eyebrow">Come and see</p>
+              <h2 className="h2" id="visit-h">Visit <em>Vivan Gems</em></h2>
+              <p className="lede">{SITE.hours}. Tell us the stone you have in mind and we will have it ready to see.</p>
+              {SITE.address && <p className="visit-address">{SITE.address.split('\n').map((l, i) => <span key={i}>{l}</span>)}</p>}
+              {contact.length > 0 && (
+                <ul className="visit-contact">{contact.map(c => <li key={c.label}><span>{c.label}</span><a href={c.href}>{c.value}</a></li>)}</ul>
+              )}
+              {wa && <a className="btn" href={wa} target="_blank" rel="noopener">Message us on WhatsApp</a>}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 }
