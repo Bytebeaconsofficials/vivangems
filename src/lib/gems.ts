@@ -35,6 +35,11 @@ export const NAVARATNA: Ratna[] = [
     note: 'The stone of Mercury. Colour comes first; the soft inclusions, its “garden”, are part of its character.' },
 ];
 
+// how much to brighten each Navaratna photo so its grey studio backdrop turns white (and vanishes under multiply)
+const LIFT: Record<string, number> = { ruby: 1.08, diamond: 1.22, pearl: 1.1, coral: 1.04, hessonite: 1.26, 'blue-sapphire': 1.08, catseye: 1.22, 'yellow-sapphire': 1.18, emerald: 1.15 };
+/** Inline style that sets --lift for a stone's photo (used with filter:brightness(var(--lift))). */
+export const lift = (slug: string) => ({ '--lift': LIFT[slug] ?? 1.15 }) as React.CSSProperties;
+
 /** Raw stones for the gallery: free Unsplash photos (Unsplash licence). Names are what each photo shows; the client should confirm or swap in their own. */
 export const RAW = [
   { name: 'Rough emerald', deva: 'पन्ना', detail: 'A crystal as it left the ground', image: '/raw/emerald-2.webp' },

@@ -22,6 +22,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
 .wrap{width:min(100% - 2 * var(--gut),1280px);margin-inline:auto}
 .deva{font-family:var(--f-dv);font-weight:400}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* type */
 .eyebrow{font:500 12.5px/1.2 var(--f-display);letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;display:flex;align-items:center;gap:14px}
@@ -61,27 +62,38 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .seal.big{padding:12px 34px;box-shadow:0 0 0 1px var(--gilt),0 0 0 5px var(--maroon-2),0 0 0 6px rgba(201,161,74,.5)}
 .seal.big .logo{height:64px}
 
-/* ---------- hero: centred copy, the stones underneath ---------- */
-.hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;isolation:isolate;overflow:clip;
-  padding-block:120px 48px;text-align:center;
-  background:radial-gradient(ellipse 60% 45% at 50% 72%,#fff 0%,rgba(255,255,255,0) 70%),var(--ivory) var(--jali-ink)}
-.hero-inner{display:grid;justify-items:center}
-.hero .eyebrow::after{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
-.hero .h1{margin-bottom:22px}
+/* ---------- hero: the scroll story, then the words ---------- */
+.hero{position:relative;padding-bottom:clamp(40px,6vh,72px);background:var(--ivory)}
+/* one emerald, pinned while the page scrolls; the other eight come and go around it (HeroStory) */
+.hs{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ivory);color:var(--maroon)}
+.hs-crumb{position:absolute;top:calc(84px + 22px);left:var(--gut);font:500 11.5px/1 var(--f-display);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-muted)}
+.hs-crumb i{font-style:normal;opacity:.45;margin-inline:8px}
+.hs-titles{position:absolute;inset:calc(84px + 64px) 0 auto;display:grid;justify-items:center;padding-inline:20px;overflow:hidden;
+  font:500 clamp(34px,5vw,78px)/1.08 var(--f-display);letter-spacing:.02em;text-transform:uppercase;text-align:center;animation:rise 1.3s var(--ease) both;animation-delay:200ms}
+.hs-title{grid-area:1/1}
+.hs-title+.hs-title{visibility:hidden} /* without the scroll story only the first line shows */
+.hs.is-live .hs-title{visibility:visible}
+.hs-field{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none;animation:rise 1.4s var(--ease) both;animation-delay:350ms}
+.hs-ring{position:absolute;inset:0;transform-origin:50% 60%}
+.hs-gem{--s:min(15svh,19vw);position:absolute;left:50%;top:60%;width:var(--s);aspect-ratio:1;margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  -webkit-mask:radial-gradient(circle at 50% 48%,#000 36%,transparent 58%);mask:radial-gradient(circle at 50% 48%,#000 36%,transparent 58%)}
+.hs-ring .hs-gem{opacity:0}
+.hs-gem img{object-fit:cover;filter:brightness(var(--lift,1.15)) contrast(1.08)}
+.hs-hero{--s:min(78svh,84vw,840px)}
+.hs-foot{position:absolute;inset:auto var(--gut) 26px;display:flex;justify-content:space-between;align-items:center}
+.hs-name{font:500 12.5px/1 var(--f-display);letter-spacing:.2em;text-transform:uppercase}
+.hs-name i{font:italic 500 18px var(--f-body);letter-spacing:.02em;text-transform:none;color:var(--ink-muted)}
+.hs-scroll{display:flex;align-items:center;gap:12px;font:500 11.5px/1 var(--f-display);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-muted)}
+.hs-scroll span{width:1px;height:26px;background:currentColor;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-foot{display:grid;grid-template-columns:1.15fr 1fr;align-items:end;gap:clamp(28px,5vw,90px);padding-top:clamp(40px,6vh,72px)}
+.hero .h1{font-size:clamp(38px,4.6vw,72px)}
 .hl{display:block}
-.hero .lede{max-width:52ch;margin-bottom:30px}
-.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-/* cut stones shot on light grey: the whole row multiplies onto the ivory so the grey drops out; the mask fades each edge */
-.hero-gems{--w:290px;width:100%;margin-top:clamp(10px,2vh,28px);mix-blend-mode:multiply;animation:rise 1.3s var(--ease) both;animation-delay:640ms}
-.hero-row{position:relative;list-style:none;height:var(--w)}
-.hero-gem{position:absolute;top:0;left:50%;width:var(--w);margin-left:calc(var(--w) / -2);aspect-ratio:1}
-.hero-gem-img{position:absolute;inset:0;-webkit-mask:radial-gradient(circle at 50% 48%,#000 38%,transparent 60%);mask:radial-gradient(circle at 50% 48%,#000 38%,transparent 60%)}
-.hero-gem-img img{object-fit:cover;filter:brightness(1.22) contrast(1.1)} /* lifts the studio grey to white before the multiply */
-.hero-gem-name{height:22px;margin-top:-10px;font:500 12px/22px var(--f-display);letter-spacing:.2em;text-transform:uppercase;color:var(--maroon)}
-.hero-gem-name span{display:inline-block}
-.hero-gem-name i{color:var(--ink-muted);letter-spacing:.06em;text-transform:none;font:italic 500 16px var(--f-body)}
-.hero-points{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0;margin-top:clamp(24px,4vh,44px);padding-top:22px;border-top:1px solid var(--line)}
+.hero-aside .lede{margin-bottom:28px;max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero-points{list-style:none;display:flex;flex-wrap:wrap;gap:12px 0;margin-top:clamp(24px,4vh,44px);padding-top:22px;border-top:1px solid var(--line)}
 .hero-points li{display:flex;align-items:center;gap:10px;padding-inline:22px;border-right:1px solid var(--line);font-size:16px;line-height:1.25;color:var(--ink)}
+.hero-points li:first-child{padding-left:0}
 .hero-points li:last-child{border:0}
 .hero-points svg{flex:none;color:var(--accent)}
 .stone-float{position:absolute;inset:0;animation:float 9s ease-in-out infinite}
@@ -90,54 +102,55 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hl,.rise{animation:rise 1.3s var(--ease) both;animation-delay:calc(var(--i,0) * 130ms + 250ms)}
 @keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(8px)}}
 
-/* ---------- marquee: a maroon band of the nine names ---------- */
-.marquee{overflow:hidden;background:var(--maroon);color:var(--cream);padding:16px 0}
-.marquee-track{display:flex;width:max-content;animation:slide 48s linear infinite}
+/* ---------- marquee: the nine, each with its stone, on a hairline band ---------- */
+.marquee{position:relative;overflow:hidden;background:var(--paper);border-block:1px solid rgba(201,161,74,.55);padding:26px 0;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee::before{content:"";position:absolute;inset:6px 0;border-block:1px solid rgba(201,161,74,.25);pointer-events:none} /* a second, fainter line: a double rule */
+/* multiply sits on the moving track itself, so the stones' studio grey drops out against the paper */
+.marquee-track{display:flex;width:max-content;animation:slide 60s linear infinite;mix-blend-mode:multiply}
+.marquee:hover .marquee-track{animation-play-state:paused}
 .marquee-track>span{display:flex}
-.mq{display:inline-flex;align-items:center;gap:12px;font:600 16px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;padding-right:28px}
-.mq .deva{font-size:21px;letter-spacing:0;text-transform:none}
-.mq b{font-size:10px;margin-left:16px;color:var(--gilt-2)}
+.mq{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;padding-right:40px}
+.mq-gem{position:relative;width:92px;height:92px;flex:none;transition:scale .6s var(--ease),rotate .6s var(--ease);-webkit-mask:radial-gradient(circle,#000 38%,transparent 60%);mask:radial-gradient(circle,#000 38%,transparent 60%)}
+.mq:hover .mq-gem{scale:1.18;rotate:-10deg}
+.mq-gem img{object-fit:cover;scale:1.7;filter:brightness(var(--lift,1.15)) contrast(1.08)} /* the stone fills ~40% of its photo, so zoom in */
+.mq-name{font:italic 500 40px/1 var(--f-body);color:var(--maroon);transition:color .4s var(--ease)}
+.mq:hover .mq-name{color:var(--accent)}
+.mq-local{font:500 13px/1 var(--f-display);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-muted);padding-top:4px}
+.mq-local .deva{font-size:18px;letter-spacing:0;color:var(--accent);margin-left:4px}
+.mq-sep{fill:var(--gilt);margin-left:22px;flex:none;width:18px;height:18px}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* ---------- earth: pinned scroll story; copy left, a cut stone floating on the page right, over its chapter word (GSAP) ---------- */
-.earth{position:relative;min-height:100vh;min-height:100dvh;display:grid;align-items:center;overflow:clip;background:var(--ivory-2)}
-.earth-inner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(30px,5vw,80px);padding-block:clamp(100px,12vh,140px) clamp(40px,6vh,70px)}
-.earth .h1{margin-bottom:20px}
-.earth .lede{margin-bottom:clamp(26px,4vh,40px)}
-.earth-mask{display:inline-block;overflow:clip;vertical-align:top;padding:0 .24em .1em 0}
-.earth-w{display:inline-block}
-/* chapter tabs: number + name, a line under each that fills as you scroll */
-.earth-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
-.earth-tab{display:grid;gap:10px;font:500 12px/1 var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);transition:color .4s var(--ease)}
-.earth-tab b{font-weight:500;color:var(--gilt)}
-.earth-tab.on{color:var(--maroon)}
-.earth-tab.on b{color:var(--accent)}
-.earth-seg{height:2px;background:var(--line);overflow:clip}
-.earth-seg i{display:block;height:100%;background:var(--accent);transform-origin:left}
-.earth:not(.is-live) .earth-tabs{display:none}
-.chapters{list-style:none;display:grid;gap:22px;max-width:44ch}
-.earth.is-live .chapters{gap:0}
-.earth.is-live .chapter{grid-area:1/1}
-.chapter h3{font:500 clamp(24px,2.2vw,30px)/1.1 var(--f-display);letter-spacing:.04em;margin-bottom:8px;color:var(--maroon)}
-.chapter p{font-size:19px;line-height:1.5;color:var(--ink-muted)}
-/* the stage: a white glow, the outlined word sized to fill the width, the stone multiplied onto the glow so its studio grey drops out */
-.earth-stage{position:relative;height:min(74vh,680px);display:grid;place-items:center;container-type:inline-size}
-.earth-stage::before{content:"";position:absolute;width:min(92cqi,640px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#fff 35%,rgba(255,255,255,0))}
-.earth-word{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
-  font-family:var(--f-display);font-weight:500;line-height:1;letter-spacing:.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(125,24,48,.2)}
-.earth-word span{grid-area:1/1;font-size:calc(100cqi / (var(--len) * .8))}
-.earth-word span+span{opacity:0}
-.earth:not(.is-live) .earth-word span+span{display:none}
-.earth-media{position:relative;width:min(80cqi,500px);aspect-ratio:1}
-.earth-img{position:absolute;inset:0;mix-blend-mode:multiply}
-.earth-img img{object-fit:contain;filter:brightness(1.22) contrast(1.1);-webkit-mask:radial-gradient(circle at 50% 48%,#000 36%,transparent 60%);mask:radial-gradient(circle at 50% 48%,#000 36%,transparent 60%)}
-.earth:not(.is-live) .earth-img+.earth-img{display:none}
-/* spinning seal in the stage corner */
-.earth-badge{position:absolute;right:2%;top:4%;width:116px;height:116px;overflow:visible;animation:badge-spin 24s linear infinite;pointer-events:none}
-.earth-badge circle{fill:var(--paper);stroke:var(--gilt)}
-.earth-badge text{font:500 9px/1 var(--f-display);fill:var(--accent)}
-.earth-badge path:last-child{fill:none;stroke:var(--gilt);stroke-width:1.2;stroke-linejoin:round}
-@keyframes badge-spin{to{transform:rotate(360deg)}}
+/* ---------- earth: the rough crystal beside the cut stone, then three notes ---------- */
+.earth{padding-block:clamp(90px,14vh,160px);background:var(--ivory)}
+.earth-head{display:grid;justify-items:center;text-align:center;margin-bottom:clamp(40px,7vh,72px)}
+.earth-head .lede{max-width:44ch}
+.earth-title{font:500 clamp(34px,5vw,76px)/1.05 var(--f-display);letter-spacing:.02em;text-transform:uppercase;color:var(--maroon);text-wrap:balance;margin-bottom:20px}
+/* rough/cut slider: the cut layer is clipped from the handle rightwards (RoughToCut) */
+@property --pos{syntax:'<percentage>';inherits:true;initial-value:50%}
+.rc{--pos:50%;position:relative;max-width:1180px;margin-inline:auto;aspect-ratio:16/8;border-radius:clamp(20px,2.4vw,34px);overflow:hidden;background:#0c0e13;
+  box-shadow:0 40px 80px -40px rgba(58,10,20,.55),inset 0 0 0 1px rgba(255,255,255,.06);user-select:none}
+.rc.is-auto{animation:rc-sweep 9s ease-in-out infinite}
+@keyframes rc-sweep{0%,100%{--pos:62%}50%{--pos:36%}}
+.rc-rough{object-fit:cover;object-position:50% 62%}
+.rc-cut{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos));
+  background:radial-gradient(ellipse 40% 55% at 41% 50%,rgba(31,154,90,.3),transparent 70%),radial-gradient(ellipse at 50% 60%,#141a1c,#08090d 75%)}
+.rc-stone{left:20%;right:38%;top:14%;bottom:18%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.rc-stone img{object-fit:contain}
+.rc-tag{position:absolute;top:22px;left:24px;padding:9px 16px;border-radius:999px;font:500 11.5px/1 var(--f-display);letter-spacing:.22em;text-transform:uppercase;color:var(--ivory);
+  background:rgba(12,14,19,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rc-tag.right{left:auto;right:24px}
+.rc-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:rgba(251,245,234,.85);pointer-events:none}
+.rc-handle i{position:absolute;top:50%;left:50%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:var(--paper);color:var(--maroon);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 6px rgba(251,245,234,.18)}
+.rc-handle svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rc-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.rc:has(.rc-range:focus-visible) .rc-handle i{outline:2px solid var(--gilt);outline-offset:4px}
+.earth-notes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);max-width:1080px;margin-inline:auto;gap:clamp(24px,4vw,64px);margin-top:clamp(56px,9vh,96px)}
+.earth-notes li{border-top:1px solid var(--line);padding-top:22px}
+.earth-notes span{font:500 12px/1 var(--f-display);letter-spacing:.2em;color:var(--gilt)}
+.earth-notes h3{font:500 clamp(22px,2vw,28px)/1.1 var(--f-display);letter-spacing:.04em;color:var(--maroon);margin:12px 0 10px}
+.earth-notes p{font-size:18.5px;line-height:1.5;color:var(--ink-muted);max-width:34ch}
 
 /* ---------- navaratna: the chosen stone takes the stage (Motion) ---------- */
 .nava{background:var(--ivory) var(--jali-ink);padding-block:clamp(100px,12vw,170px)}
@@ -165,37 +178,42 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ratna-planet .deva{color:var(--maroon);font-size:19px}
 .ratna-note{font-size:19px;line-height:1.55;color:var(--ink)}
 
-/* ---------- vault: raw stones as clean product cards in a centred carousel (Motion) ---------- */
-.vault{position:relative;overflow:clip;padding-block:clamp(90px,10vw,130px) clamp(70px,8vw,100px);background:var(--ivory-2)}
-.vault-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start;margin-bottom:clamp(30px,4vw,48px)}
-.vault-head .eyebrow{margin-bottom:16px}
+/* ---------- vault: a dark band, so the raw photos (all shot on black) bleed into it and the crystals float ---------- */
+.vault{position:relative;overflow:clip;padding-block:clamp(90px,10vw,130px) clamp(80px,9vw,120px);color:var(--cream);
+  background:radial-gradient(ellipse 60% 50% at 50% 70%,rgba(125,24,48,.22),transparent 70%),#0d0a0b}
+.vault-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start;margin-bottom:clamp(40px,5vw,64px)}
+.vault .eyebrow{margin-bottom:16px;color:var(--gilt-2)}
+.vault .h2{color:var(--ivory)}
+.vault .h-it{color:var(--gilt-2)}
 .vault-rule{display:flex;align-items:center;gap:14px;width:min(100%,430px);margin-top:26px;color:var(--gilt)}
 .vault-rule::before,.vault-rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gilt))}
 .vault-rule::after{transform:scaleX(-1)}
-.vault-aside{padding-left:clamp(24px,3vw,48px);border-left:1px solid var(--line);margin-top:34px}
-.vault-aside .lede{max-width:40ch;margin-bottom:26px}
+.vault-aside{padding-left:clamp(24px,3vw,48px);border-left:1px solid rgba(247,234,208,.14);margin-top:34px}
+.vault-aside .lede{max-width:40ch;margin-bottom:26px;color:var(--cream-muted)}
 .vault-points{list-style:none;display:flex;flex-wrap:wrap;gap:16px 28px}
-.vault-points li{display:flex;align-items:center;gap:12px;font-size:15.5px;line-height:1.25;color:var(--ink)}
-.vault-points span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--gilt);color:var(--accent);background:var(--paper)}
-/* the belt: two copies of the list slide left by one copy's width, forever; edges fade out */
-.vault-clip{overflow:clip;padding-block:20px 30px;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.vault-track{--gap:clamp(16px,1.6vw,26px);display:flex;gap:var(--gap);width:max-content;animation:belt 60s linear infinite}
+.vault-points li{display:flex;align-items:center;gap:12px;font-size:15.5px;line-height:1.25;color:var(--cream)}
+.vault-points span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,161,74,.6);color:var(--gilt-2)}
+/* the belt */
+.vault-clip{overflow:clip;padding-block:30px 40px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.vault-track{--gap:clamp(28px,3vw,56px);display:flex;align-items:flex-end;gap:var(--gap);width:max-content;animation:belt 70s linear infinite}
 .vault-clip:hover .vault-track,.vault-clip:focus-within .vault-track{animation-play-state:paused}
 @keyframes belt{to{transform:translateX(calc(-50% - var(--gap) / 2))}}
-.raw-card{position:relative;flex:none;width:clamp(230px,17vw,290px);padding:10px;border-radius:20px;background:var(--paper);border:1px solid rgba(201,161,74,.55);
-  box-shadow:0 18px 40px -30px rgba(58,10,20,.4);transition:transform .6s var(--ease),border-color .6s var(--ease),box-shadow .6s var(--ease)}
-.raw-card:hover{transform:translateY(-8px);border-color:var(--gilt);box-shadow:0 0 0 1px var(--gilt),0 30px 50px -28px rgba(58,10,20,.5)}
-.raw-n{position:absolute;top:24px;left:24px;z-index:1;font:500 12px/1 var(--f-display);letter-spacing:.14em;color:var(--cream)}
-.raw-img{position:relative;display:block;aspect-ratio:1;border-radius:12px;overflow:clip;background:var(--maroon-2)}
-.raw-img img{object-fit:cover;transition:scale 1.2s var(--ease)}
-.raw-card:hover .raw-img img{scale:1.06}
-.raw-body{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:16px 10px 8px}
-.raw-body h3{grid-column:1/-1;font:500 15px/1.25 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--maroon)}
-.raw-body .deva{font-size:18px;line-height:1.4;color:var(--accent)}
-.raw-detail{grid-column:1;font-size:15.5px;color:var(--ink-muted)}
-.raw-go{grid-column:2;grid-row:2/span 2;align-self:center;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
-  border:1px solid var(--gilt);color:var(--accent);transition:background .3s var(--ease),color .3s var(--ease)}
-.raw-go:hover{background:var(--accent);border-color:var(--accent);color:var(--ivory)}
+.raw-card{position:relative;flex:none;width:clamp(250px,20vw,330px);transition:opacity .6s var(--ease)}
+.raw-card[data-alt]{width:clamp(210px,16vw,270px)} /* every other one smaller and square, on the same caption line: a rhythm */
+.vault-track:hover .raw-card:not(:hover){opacity:.35}
+.raw-n{position:absolute;top:6px;left:0;z-index:1;font:500 12px/1 var(--f-display);letter-spacing:.2em;color:var(--gilt-2)}
+.raw-img{position:relative;display:block;aspect-ratio:4/5;
+  -webkit-mask:radial-gradient(ellipse 62% 58% at 50% 50%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 62% 58% at 50% 50%,#000 45%,transparent 100%)}
+.raw-card[data-alt] .raw-img{aspect-ratio:1}
+.raw-img img{object-fit:cover;filter:brightness(.92) saturate(1.05);transition:scale 1.4s var(--ease),filter 1s var(--ease)}
+.raw-card:hover .raw-img img{scale:1.08;filter:brightness(1.12) saturate(1.15)}
+.raw-body{position:relative;display:grid;grid-template-columns:1fr auto;align-content:start;min-height:128px;column-gap:12px;padding:6px 4px 0;border-top:1px solid rgba(201,161,74,.35);padding-top:16px}
+.raw-body h3{grid-column:1/-1;font:500 15px/1.25 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ivory)}
+.raw-body .deva{font-size:18px;line-height:1.4;color:var(--gilt-2)}
+.raw-detail{grid-column:1;font-size:16px;font-style:italic;color:var(--cream-muted)}
+.raw-go{grid-column:2;grid-row:2/span 2;align-self:center;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(201,161,74,.6);color:var(--gilt-2);transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.raw-go:hover{background:var(--gilt-2);border-color:var(--gilt-2);color:var(--maroon-2)}
 
 /* ---------- quote: the maroon band, with a turning ring of raw stones ---------- */
 .quote{position:relative;min-height:70vh;display:flex;align-items:center;overflow:hidden;color:var(--cream);background:radial-gradient(ellipse at 80% 50%,var(--maroon-3),var(--maroon-2) 70%)}
@@ -283,15 +301,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .head-links{display:none}
   .head-inner{grid-template-columns:auto 1fr;height:72px}
   .seal .logo{height:30px}
-  .hero{padding-block:104px 36px}
-  .hero-gems{--w:150px}
-  .hero-gem[data-slot="0"],.hero-gem[data-slot="4"]{visibility:hidden}
-  .hero-gem-name{margin-top:0}
-  .hero-points{flex-direction:column;align-items:center;gap:10px;border:0;padding-top:0}
+  .hs-crumb{top:calc(72px + 18px);font-size:10px}
+  .hs-titles{top:calc(72px + 52px)}
+  .hero-foot{grid-template-columns:1fr}
+  .hero-points{flex-direction:column;gap:10px}
   .hero-points li{border:0;padding:0}
-  .earth-inner{grid-template-columns:1fr;padding-block:90px 60px}
-  .earth-stage{order:-1;height:auto;aspect-ratio:1}
-  .earth-badge{width:84px;height:84px;right:0;top:0}
+  .earth-notes{grid-template-columns:1fr}
+  .rc{aspect-ratio:4/5}
+  .rc-stone{left:12%;right:16%;top:36%;bottom:22%}
   .nava-grid{grid-template-columns:1fr;row-gap:0}
   .nava-grid>div:first-child{display:contents} /* heading, then the stone, then the list */
   .nava-stage{order:1;margin-bottom:32px}
@@ -300,6 +317,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .vault-head{grid-template-columns:1fr}
   .vault-aside{padding-left:0;border-left:0;margin-top:0}
   .raw-card{width:66vw}
+  .raw-card[data-alt]{width:56vw}
   .tl-line{left:36px}
   .tl-step{grid-template-columns:72px 1fr;column-gap:16px}
   .tl-node{grid-column:1}

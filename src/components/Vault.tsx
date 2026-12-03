@@ -9,13 +9,14 @@ const POINTS = [
 ];
 const Arrow = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>;
 
-/** Raw stones on an endless, linear belt (CSS). The list is rendered twice and slid by half its width; hover or focus pauses it. */
+/** Raw stones on an endless, linear belt (CSS) in a dark vault: each photo fades into the dark, sizes alternate by list index.
+ * The list is rendered twice and slid by half its width; hover or focus pauses it and dims the others. */
 export function Vault() {
   const ask = (name: string) => whatsappLink(`Namaste Vivan Gems, I would like to ask about the ${name}.`);
   const card = (v: (typeof RAW)[number], i: number, copy: boolean) => {
     const wa = ask(v.name);
     return (
-      <article className="raw-card" key={`${copy}-${v.image}`} aria-hidden={copy || undefined}>
+      <article className="raw-card" data-alt={i % 2 || undefined} key={`${copy}-${v.image}`} aria-hidden={copy || undefined}>
         <span className="raw-n">{String(i + 1).padStart(2, '0')}</span>
         <span className="raw-img"><Image src={v.image} alt={copy ? '' : v.name} fill sizes="(max-width:900px) 72vw, 300px" /></span>
         <div className="raw-body">

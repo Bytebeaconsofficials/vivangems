@@ -4,9 +4,9 @@ import Image from 'next/image';
 import { Earth } from '@/components/Earth';
 import { Navaratna } from '@/components/Navaratna';
 import { Vault } from '@/components/Vault';
-import { HeroGems } from '@/components/HeroGems';
+import { HeroStory } from '@/components/HeroStory';
 import { Story } from '@/components/Story';
-import { NAVARATNA, SITE, whatsappLink } from '@/lib/gems';
+import { NAVARATNA, SITE, lift, whatsappLink } from '@/lib/gems';
 
 // Only claims the site already makes elsewhere (see STEPS); no "untreated" or shipping promises without the client's word.
 const POINTS = [
@@ -29,24 +29,28 @@ export default function Home() {
     <>
       <Header />
       <main id="top">
-        {/* ---------- hero: centred copy, the stones themselves underneath ---------- */}
+        {/* ---------- hero: the stone story first, the words under it ---------- */}
         <section className="hero">
-          <div className="wrap hero-inner">
-            <p className="eyebrow rise">Vivan Gems{SITE.since && ` · Since ${SITE.since}`}</p>
-            <h1 className="h1">
-              <span className="hl" style={{ '--i': 0 } as React.CSSProperties}>Rare stones,</span>
-              <span className="hl" style={{ '--i': 1 } as React.CSSProperties}><em className="hl-it">straight from</em> the earth.</span>
-            </h1>
-            <p className="lede rise" style={{ '--i': 2 } as React.CSSProperties}>
-              Rough crystals and cut gems: rubies, emeralds, sapphires and the nine stones of the Navaratna. Each one natural, each one chosen by hand.
-            </p>
-            <div className="hero-cta rise" style={{ '--i': 3 } as React.CSSProperties}>
-              <a className="btn" href="#navaratna">Explore the Navaratna <Arrow /></a>
-              <a className="btn ghost" href={wa ?? '#visit'} {...(wa ? { target: '_blank', rel: 'noopener' } : {})}>{wa ? 'WhatsApp us' : 'Visit us'}</a>
+          <HeroStory />
+          <div className="wrap hero-foot">
+            <div>
+              <p className="eyebrow rise" style={{ '--i': 1 } as React.CSSProperties}>Vivan Gems{SITE.since && ` · Since ${SITE.since}`}</p>
+              <h1 className="h1">
+                <span className="hl" style={{ '--i': 2 } as React.CSSProperties}>Rare stones,</span>
+                <span className="hl" style={{ '--i': 3 } as React.CSSProperties}><em className="hl-it">straight from</em> the earth.</span>
+              </h1>
+            </div>
+            <div className="hero-aside rise" style={{ '--i': 4 } as React.CSSProperties}>
+              <p className="lede">
+                Rough crystals and cut gems: rubies, emeralds, sapphires and the nine stones of the Navaratna. Each one natural, each one chosen by hand.
+              </p>
+              <div className="hero-cta">
+                <a className="btn" href="#navaratna">Explore the Navaratna <Arrow /></a>
+                <a className="btn ghost" href={wa ?? '#visit'} {...(wa ? { target: '_blank', rel: 'noopener' } : {})}>{wa ? 'WhatsApp us' : 'Visit us'}</a>
+              </div>
             </div>
           </div>
-          <HeroGems />
-          <ul className="hero-points rise wrap" style={{ '--i': 6 } as React.CSSProperties}>
+          <ul className="hero-points rise wrap" style={{ '--i': 5 } as React.CSSProperties}>
             {POINTS.map(p => (
               <li key={p.text}>
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" aria-hidden="true"><path d={p.icon} /></svg>
@@ -61,7 +65,14 @@ export default function Home() {
           <div className="marquee-track">
             {[0, 1].map(k => (
               <span key={k}>
-                {NAVARATNA.map(r => <span key={r.slug} className="mq"><span className="deva">{r.deva}</span> {r.local}<b>◆</b></span>)}
+                {NAVARATNA.map(r => (
+                  <span key={r.slug} className="mq">
+                    <span className="mq-gem" style={lift(r.slug)}><Image src={r.image} alt="" fill sizes="160px" /></span>
+                    <span className="mq-name">{r.name}</span>
+                    <span className="mq-local">{r.local} <span className="deva">{r.deva}</span></span>
+                    <svg className="mq-sep" viewBox="0 0 20 20" width="14" height="14"><path d="M10 0c.8 5.6 3.6 8.4 10 10-6.4 1.6-9.2 4.4-10 10-.8-5.6-3.6-8.4-10-10C6.4 8.4 9.2 5.6 10 0z" /></svg>
+                  </span>
+                ))}
               </span>
             ))}
           </div>
