@@ -6,17 +6,20 @@ import { Navaratna } from '@/components/Navaratna';
 import { Vault } from '@/components/Vault';
 import { HeroStory } from '@/components/HeroStory';
 import { Story } from '@/components/Story';
+import { Collection } from '@/components/Collection';
+import { Faq } from '@/components/Faq';
+import { ScrollFx } from '@/components/ScrollFx';
 import { NAVARATNA, SITE, lift, whatsappLink } from '@/lib/gems';
 
-// Only claims the site already makes elsewhere (see STEPS); no "untreated" or shipping promises without the client's word.
-const POINTS = [
-  { text: 'Natural stones only', icon: 'M6 4h12l3 5-9 11L3 9zM3 9h18M9 4 7.5 9 12 20l4.5-11L15 4' },
-  { text: 'Chosen by hand', icon: 'M12 3a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM8.5 13 7 21l5-2.5 5 2.5-1.5-8' },
-  { text: 'Lab reports for important stones', icon: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5' },
-];
 const Arrow = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>;
 
-const RING = ['/raw/emerald.webp', '/raw/ruby.webp', '/raw/quartz.webp', '/raw/green-geode.webp', '/raw/tourmaline.webp', '/raw/green-crystals.webp', '/raw/emerald-2.webp', '/raw/quartz-cluster.webp'];
+// raw photos shown nowhere else on the page (no repeats with the Vault belt)
+const STRIPS = [
+  { name: 'Amethyst', deva: 'जमुनिया', line: 'Violet points, still in the rock that grew them', image: '/raw/amethyst.webp' },
+  { name: 'Rock crystal', deva: 'स्फटिक', line: 'Clear prisms, bursting out in every direction', image: '/raw/quartz.webp' },
+  { name: 'Azurite geode', deva: '', line: 'Deep blue inside, rimmed with green malachite', image: '/raw/geode.webp' },
+  { name: 'Rough azurite', deva: '', line: 'A raw lump, as it came out of the ground', image: '/raw/azurite.webp' },
+];
 
 export default function Home() {
   const wa = whatsappLink('Namaste Vivan Gems, I would like to ask about a stone.');
@@ -29,54 +32,27 @@ export default function Home() {
     <>
       <Header />
       <main id="top">
-        {/* ---------- hero: the stone story first, the words under it ---------- */}
+        {/* ---------- hero: the stone story, then the names band ---------- */}
         <section className="hero">
           <HeroStory />
-          <div className="wrap hero-foot">
-            <div>
-              <p className="eyebrow rise" style={{ '--i': 1 } as React.CSSProperties}>Vivan Gems{SITE.since && ` · Since ${SITE.since}`}</p>
-              <h1 className="h1">
-                <span className="hl" style={{ '--i': 2 } as React.CSSProperties}>Rare stones,</span>
-                <span className="hl" style={{ '--i': 3 } as React.CSSProperties}><em className="hl-it">straight from</em> the earth.</span>
-              </h1>
-            </div>
-            <div className="hero-aside rise" style={{ '--i': 4 } as React.CSSProperties}>
-              <p className="lede">
-                Rough crystals and cut gems: rubies, emeralds, sapphires and the nine stones of the Navaratna. Each one natural, each one chosen by hand.
-              </p>
-              <div className="hero-cta">
-                <a className="btn" href="#navaratna">Explore the Navaratna <Arrow /></a>
-                <a className="btn ghost" href={wa ?? '#visit'} {...(wa ? { target: '_blank', rel: 'noopener' } : {})}>{wa ? 'WhatsApp us' : 'Visit us'}</a>
-              </div>
+          {/* ---------- the nine names on a maroon band, each with its stone set in a small ivory bezel; scroll speeds it up and turns it round (ScrollFx) ---------- */}
+          <div className="marquee" aria-hidden="true">
+            <div className="marquee-track">
+              {[0, 1].map(k => (
+                <span key={k}>
+                  {NAVARATNA.map(r => (
+                    <span key={r.slug} className="mq">
+                      <span className="mq-stone" style={lift(r.slug)}><Image src={r.image} alt="" fill sizes="64px" /></span>
+                      <span className="mq-name">{r.name}</span>
+                      <span className="mq-local">{r.local} <span className="deva">{r.deva}</span></span>
+                      <svg className="mq-sep" viewBox="0 0 20 20" width="14" height="14"><path d="M10 0c.8 5.6 3.6 8.4 10 10-6.4 1.6-9.2 4.4-10 10-.8-5.6-3.6-8.4-10-10C6.4 8.4 9.2 5.6 10 0z" /></svg>
+                    </span>
+                  ))}
+                </span>
+              ))}
             </div>
           </div>
-          <ul className="hero-points rise wrap" style={{ '--i': 5 } as React.CSSProperties}>
-            {POINTS.map(p => (
-              <li key={p.text}>
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" aria-hidden="true"><path d={p.icon} /></svg>
-                {p.text}
-              </li>
-            ))}
-          </ul>
         </section>
-
-        {/* ---------- the nine names ---------- */}
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee-track">
-            {[0, 1].map(k => (
-              <span key={k}>
-                {NAVARATNA.map(r => (
-                  <span key={r.slug} className="mq">
-                    <span className="mq-gem" style={lift(r.slug)}><Image src={r.image} alt="" fill sizes="160px" /></span>
-                    <span className="mq-name">{r.name}</span>
-                    <span className="mq-local">{r.local} <span className="deva">{r.deva}</span></span>
-                    <svg className="mq-sep" viewBox="0 0 20 20" width="14" height="14"><path d="M10 0c.8 5.6 3.6 8.4 10 10-6.4 1.6-9.2 4.4-10 10-.8-5.6-3.6-8.4-10-10C6.4 8.4 9.2 5.6 10 0z" /></svg>
-                  </span>
-                ))}
-              </span>
-            ))}
-          </div>
-        </div>
 
         <Earth />
 
@@ -84,30 +60,46 @@ export default function Home() {
 
         <Vault />
 
+        <Collection />
+
         {/* ---------- a quiet line over the velvet ---------- */}
         <section className="quote" aria-label="Our belief">
           <div className="wrap quote-inner">
             <blockquote>
-              <p>“A stone is chosen by <em>eye</em>,<br />never by catalogue.”</p>
+              <p data-words>“A stone is chosen by <em>eye</em>,<br />never by catalogue.”</p>
               <footer>Vivan Gems</footer>
             </blockquote>
-            {/* a slowly turning 3D ring of raw stones (CSS only); hovering pauses it */}
-            <div className="ring-stage" aria-hidden="true">
-              <div className="ring">
-                {RING.map((src, i) => <span key={src} className="ring-card" style={{ '--i': i } as React.CSSProperties}><Image src={src} alt="" fill sizes="180px" /></span>)}
-              </div>
-            </div>
+            {/* arched windows, one open at a time: hover or focus opens a stone, the rest fold to slivers (CSS only) */}
+            <ul className="strips" data-stagger>
+              {STRIPS.map((s, i) => {
+                const ask = whatsappLink(`Namaste Vivan Gems, I would like to ask about ${s.name.toLowerCase()}.`);
+                return (
+                  <li key={s.image} className="strip">
+                    <Image src={s.image} alt={s.name} fill sizes="(max-width:900px) 70vw, 460px" />
+                    <span className="strip-n">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="strip-tag" aria-hidden="true">{s.name}</span>
+                    <div className="strip-cap">
+                      <h3>{s.name} {s.deva && <span className="deva">{s.deva}</span>}</h3>
+                      <p>{s.line}</p>
+                      <a href={ask ?? '#visit'} {...(ask ? { target: '_blank', rel: 'noopener' } : {})}>Ask about it <Arrow /></a>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
 
         <Story />
+
+        <Faq />
 
         {/* ---------- visit ---------- */}
         <section className="visit" id="visit" aria-labelledby="visit-h">
           <div className="wrap visit-inner">
             <div className="visit-frame">
               <p className="eyebrow">Come and see</p>
-              <h2 className="h2" id="visit-h">Visit <em>Vivan Gems</em></h2>
+              <h2 className="h2" id="visit-h" data-chars>Visit <em>Vivan Gems</em></h2>
               <p className="lede">{SITE.hours}. Tell us the stone you have in mind and we will have it ready to see.</p>
               {SITE.address && <p className="visit-address">{SITE.address.split('\n').map((l, i) => <span key={i}>{l}</span>)}</p>}
               {contact.length > 0 && (
@@ -119,6 +111,7 @@ export default function Home() {
         </section>
       </main>
       <Footer />
+      <ScrollFx />
     </>
   );
 }

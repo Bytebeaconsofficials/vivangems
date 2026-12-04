@@ -10,7 +10,7 @@ import Image from 'next/image';
 export function RoughToCut() {
   const [pos, setPos] = useState<number | null>(null);
   return (
-    <div className={pos === null ? 'rc is-auto' : 'rc'} style={pos === null ? undefined : ({ '--pos': `${pos}%` } as React.CSSProperties)}>
+    <div data-zoom className={pos === null ? 'rc is-auto' : 'rc'}style={pos === null ? undefined : ({ '--pos': `${pos}%` } as React.CSSProperties)}>
       <Image className="rc-rough" src="/raw/emerald.webp" alt="A rough emerald crystal" fill sizes="(max-width:900px) 100vw, 1200px" />
       <div className="rc-cut">
         <span className="rc-stone stone-float"><Image src="/gems/emerald-octagon-cut.webp" alt="A cut emerald" fill sizes="(max-width:900px) 60vw, 420px" /></span>

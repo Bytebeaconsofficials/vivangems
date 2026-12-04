@@ -13,7 +13,7 @@ export function Earth() {
       <div className="wrap">
         <header className="earth-head">
           <p className="eyebrow"><span className="deva">पत्थर से रत्न</span> · From stone to gem</p>
-          <h2 className="earth-title" id="earth-h">Every gem begins as rock.</h2>
+          <h2 className="earth-title" id="earth-h" data-chars>Every gem begins as rock.</h2>
           <p className="lede">Before it is cut, a stone is a crystal in a rock. We look at it there first.</p>
         </header>
 

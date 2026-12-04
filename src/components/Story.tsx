@@ -29,7 +29,7 @@ export function Story() {
     <section className="story" id="story" aria-labelledby="story-h">
       <div className="wrap">
         <p className="eyebrow">Our way</p>
-        <h2 className="h2" id="story-h">From the earth <em>to your hand</em></h2>
+        <h2 className="h2" id="story-h" data-chars>From the earth <em>to your hand</em></h2>
         <div className="tl" ref={ref}>
           <span className="tl-line" aria-hidden="true"><i className="tl-fill" /></span>
           <ol className="tl-list">
