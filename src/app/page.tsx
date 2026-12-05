@@ -2,6 +2,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import Image from 'next/image';
 import { Earth } from '@/components/Earth';
+import { Film } from '@/components/Film';
 import { Navaratna } from '@/components/Navaratna';
 import { Vault } from '@/components/Vault';
 import { HeroStory } from '@/components/HeroStory';
@@ -53,6 +54,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Film />
 
         <Earth />
 
